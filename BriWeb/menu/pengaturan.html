@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRImo - Pengaturan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="../icon/bri.jpg" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #0077CC;
+            --primary-light: #E6F0FA;
+            --gray-100: #F5F5F5;
+            --gray-200: #EEEEEE;
+            --gray-300: #CCCCCC;
+            --gray-600: #666666;
+            --gray-800: #333333;
+            --text: #1A1A1A;
+            --border: #E0E0E0;
+        }
+
+        /* Reset dan Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background-color: #f5f5f5; */
+            /* color: #333; */
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+
+        .settings-section h2 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #007bff;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #f9f9f9;
+        }
+
+        .menu-item span {
+            font-size: 16px;
+        }
+
+        .arrow {
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        /* Toggle Switch */
+        .toggle-item {
+            justify-content: space-between;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.toggle-slider {
+            background-color: #007bff;
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Select Menu */
+        .select-menu {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 0.5rem;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsif */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="../bank.html" class="back-btn">←</a>
+                <h1>Pengaturan</h1>
+                <div class="profile-pic">SP</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Section: Akun & Keamanan -->
+            <section class="settings-section">
+                <h2>Akun & Keamanan</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <span>Profil Saya</span>
+                        <i class="arrow">→</i>
+                    </li>
+                    <li class="menu-item">
+                        <span>Keamanan</span>
+                        <i class="arrow">→</i>
+                    </li>
+                    <li class="menu-item">
+                        <span>Privasi</span>
+                        <i class="arrow">→</i>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Section: Notifikasi -->
+            <section class="settings-section">
+                <h2>Notifikasi</h2>
+                <ul class="menu-list">
+                    <li class="menu-item toggle-item">
+                        <span>Notifikasi Transaksi</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-transaksi" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </li>
+                    <li class="menu-item toggle-item">
+                        <span>Notifikasi Promo</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-promo">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Section: Preferensi -->
+            <section class="settings-section">
+                <h2>Preferensi</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <span>Bahasa</span>
+                        <select class="select-menu">
+                            <option>Indonesia</option>
+                            <option>English</option>
+                        </select>
+                    </li>
+                    <li class="menu-item">
+                        <span>Menu Favorit</span>
+                        <i class="arrow">→</i>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Section: Bantuan -->
+            <section class="settings-section">
+                <h2>Bantuan</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <span>Hubungi Kami</span>
+                        <i class="arrow">→</i>
+                    </li>
+                    <li class="menu-item">
+                        <span>FAQ</span>
+                        <i class="arrow">→</i>
+                    </li>
+                    <li class="menu-item">
+                        <span>Keluar</span>
+                        <i class="arrow">→</i>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Bank Rakyat Indonesia. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi interaktif sederhana
+        document.addEventListener('DOMContentLoaded', function () {
+            // Handle toggle switches
+            const toggles = document.querySelectorAll('.toggle-switch input');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('change', function () {
+                    if (this.checked) {
+                        console.log('Fitur diaktifkan: ' + this.id); // Simulasi aksi
+                        alert('Notifikasi ' + this.id + ' diaktifkan!');
+                    } else {
+                        console.log('Fitur dinonaktifkan: ' + this.id); // Simulasi aksi
+                        alert('Notifikasi ' + this.id + ' dinonaktifkan!');
+                    }
+                });
+            });
+
+            // Handle menu item clicks (navigasi simulasi)
+            const menuItems = document.querySelectorAll('.menu-item span');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    const text = this.textContent;
+                    if (!this.parentElement.classList.contains('toggle-item')) {
+                        alert('Navigasi ke: ' + text); // Simulasi navigasi
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

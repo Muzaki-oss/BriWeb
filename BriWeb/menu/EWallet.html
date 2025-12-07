@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Wallet Transfer - LinkAja Style</title>
+    <link rel="icon" href="../icon/bri.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0077CC;
+            --primary-light: #E3F2FD;
+            --gray-100: #F8F9FA;
+            --gray-200: #E9ECEF;
+            --gray-300: #DEE2E6;
+            --gray-600: #6C757D;
+            --gray-800: #343A40;
+            --text: #212529;
+            --border: #CED4DA;
+            --success: #28A745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f3f5;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 10 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .status-bar {
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .header h1 {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 500px;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            background: var(--gray-100);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: var(--gray-600);
+        }
+
+        /* Wallet List */
+        .wallet-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-300);
+            cursor: pointer;
+        }
+
+        .wallet-item:last-child {
+            border-bottom: none;
+        }
+
+        .wallet-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            font-size: 14px;
+        }
+
+        .wallet-linkaja {
+            background: #E31E24;
+        }
+
+        .wallet-dana {
+            background: #0077CC;
+        }
+
+        .wallet-ovo {
+            background: #6A1B9A;
+        }
+
+        .wallet-shopee {
+            background: #EE4D2D;
+        }
+
+        .wallet-gopay {
+            background: #00BAA1;
+        }
+
+        .wallet-name {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .wallet-desc {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        /* Phone Input */
+        .phone-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .phone-input img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        .phone-input input {
+            border: none;
+            outline: none;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        /* PIN Input */
+        .pin-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .pin-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            transition: all 0.2s;
+        }
+
+        .pin-dot.filled {
+            background: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-primary:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Keyboard */
+        .keyboard {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 10px;
+            display: none;
+            z-index: 1000;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .keyboard.active {
+            display: block;
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .key {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .key:active {
+            background: var(--gray-100);
+        }
+
+        .key.wide {
+            width: 100px;
+            font-size: 14px;
+        }
+
+        .key.done {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Success Popup */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 360px;
+            padding: 24px;
+            text-align: center;
+            animation: popupIn 0.4s ease;
+        }
+
+        @keyframes popupIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+
+        .popup h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .popup p {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .popup .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 16px 0;
+        }
+
+        .popup .detail {
+            background: var(--gray-100);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .popup .detail div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .popup .detail div:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+        <!-- Status Bar
+        <div class="status-bar">9:41 • 📶 📡 🔋</div> -->
+
+        <!-- Pages -->
+        <!-- Page 1: Pilih E-Wallet -->
+        <div id="page-wallet" class="page active">
+            <div class="header">
+                <a href="../bank.html"><button class="back-btn" onclick="goBack()">←</button></a>
+                <h1>Pilih E Wallet</h1>
+            </div>
+            <div class="content">
+                <div class="search-box">
+                    <input type="text" placeholder="Cari e-wallet di sini..." />
+                </div>
+                <div class="wallet-item" onclick="goTo('page-phone')">
+                    <img src="../icon/linkaja.png" class="wallet-icon wallet-linkaja" alt="Foto 1" width="200">
+                    <div>
+                        <div class="wallet-name">LinkAja</div>
+                    </div>
+                </div>
+                <div class="wallet-item" onclick="goTo('page-phone')">
+                    <img src="../icon/dana.png" class="wallet-icon wallet-dana" alt="Foto 1" width="200">
+                    <div>
+                        <div class="wallet-name">Dana</div>
+                    </div>
+                </div>
+                <div class="wallet-item" onclick="goTo('page-phone')">
+                    <img src="../icon/ovo.png" class="wallet-icon wallet-ovo" alt="Foto 1" width="200">
+                    <div>
+                        <div class="wallet-name">OVO</div>
+                    </div>
+                </div>
+                <div class="wallet-item" onclick="goTo('page-phone')">
+                    <img src="../icon/shopee.png" class="wallet-icon wallet-shopee" alt="Foto 1" width="200">
+                    <div>
+                        <div class="wallet-name">ShopeePay</div>
+                    </div>
+                </div>
+                <div class="wallet-item" onclick="goTo('page-phone')">
+                    <img src="../icon/gopay.jpg" class="wallet-icon wallet-gopay" alt="Foto 1" width="200">
+                    <div>
+                        <div class="wallet-name">GoPay Customer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Input Nomor -->
+        <div id="page-phone" class="page">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h1>Pilih E Wallet</h1>
+            </div>
+            <div class="content">
+                <div class="phone-input">
+                    <img src="../icon/linkaja.png" alt="LinkAja">
+                    <span style="color: var(--gray-600);">Nomor Handphone</span>
+                    <input type="tel" id="phone-number" placeholder="Masukkan nomor handphone" maxlength="15" />
+                </div>
+                <button class="btn-primary" onclick="goTo('page-signin')">Lanjut</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Sign In -->
+        <div id="page-signin" class="page">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h1>Sign In</h1>
+            </div>
+            <div class="content" style="text-align: center; padding-top: 40px;">
+                <h2 style="font-size: 18px; margin-bottom: 30px;">Masukkan PIN Anda</h2>
+                <div class="pin-container">
+                    <div class="pin-dot" id="pin1"></div>
+                    <div class="pin-dot" id="pin2"></div>
+                    <div class="pin-dot" id="pin3"></div>
+                    <div class="pin-dot" id="pin4"></div>
+                    <div class="pin-dot" id="pin5"></div>
+                    <div class="pin-dot" id="pin6"></div>
+                </div>
+                <div class="link">I'm a new user. Sign In</div>
+            </div>
+        </div>
+
+        <!-- Page 4: Sukses (Popup) -->
+        <div id="popup-success" class="popup">
+            <div class="popup-content">
+                <div class="popup-icon">✓</div>
+                <h3>Transaksi Success</h3>
+                <p>Terima kasih telah melakukan transaksi BRI</p>
+                <div class="amount">Rp 3.000.000,00</div>
+                <div class="detail">
+                    <div><span>Ref. ID</span> <span>1234567890</span></div>
+                    <div><span>Tanggal</span> <span>09 Nov 2025, 09:41</span></div>
+                    <div><span>Metode</span> <span>LinkAja</span></div>
+                </div>
+                <button class="btn-primary" onclick="closePopup()">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard -->
+    <div id="keyboard" class="keyboard">
+        <div class="key-row">
+            <div class="key">1</div>
+            <div class="key">2</div>
+            <div class="key">3</div>
+        </div>
+        <div class="key-row">
+            <div class="key">4</div>
+            <div class="key">5</div>
+            <div class="key">6</div>
+        </div>
+        <div class="key-row">
+            <div class="key">7</div>
+            <div class="key">8</div>
+            <div class="key">9</div>
+        </div>
+        <div class="key-row">
+            <!-- <div class="key wide"></div> -->
+            <div class="key done">Done</div>
+            <div class="key">0</div>
+            <div class="key">⌫</div>
+        </div>
+        <div class="key-row">
+
+        </div>
+    </div>
+
+    <script>
+        const pages = ['page-wallet', 'page-phone', 'page-signin'];
+        let currentPage = 0;
+        let pin = '';
+
+        function goTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pages.indexOf(pageId);
+
+            if (pageId === 'page-phone') {
+                setTimeout(() => document.getElementById('phone-number').focus(), 300);
+            } else if (pageId === 'page-signin') {
+                showKeyboard();
+            }
+        }
+
+        function goBack() {
+            if (currentPage > 0) {
+                goTo(pages[currentPage - 1]);
+            }
+        }
+
+        function showKeyboard() {
+            document.getElementById('keyboard').classList.add('active');
+        }
+
+        function hideKeyboard() {
+            document.getElementById('keyboard').classList.remove('active');
+        }
+
+        function updatePinDots() {
+            for (let i = 1; i <= 6; i++) {
+                const dot = document.getElementById(`pin${i}`);
+                if (i <= pin.length) {
+                    dot.classList.add('filled');
+                } else {
+                    dot.classList.remove('filled');
+                }
+            }
+            if (pin.length === 6) {
+                setTimeout(() => {
+                    document.getElementById('popup-success').classList.add('active');
+                    hideKeyboard();
+                }, 500);
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popup-success').classList.remove('active');
+            goTo('page-wallet');
+            pin = '';
+            updatePinDots();
+        }
+
+        // Keyboard Events
+        document.querySelectorAll('.key').forEach(key => {
+            key.addEventListener('click', () => {
+                const value = key.textContent;
+                if (value >= '0' && value <= '9' && pin.length < 6) {
+                    pin += value;
+                } else if (value === '⌫' && pin.length > 0) {
+                    pin = pin.slice(0, -1);
+                } else if (value === 'Done' && pin.length === 6) {
+                    document.getElementById('popup-success').classList.add('active');
+                    hideKeyboard();
+                }
+                updatePinDots();
+            });
+        });
+
+        // Phone Input Auto Focus
+        document.getElementById('phone-number').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Initial
+        updatePinDots();
+    </script>
+
+</body>
+
+</html>

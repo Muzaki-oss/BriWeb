@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRImo - Desktop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon/bri.jpg" type="image/x-icon">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo-section">
+                <button class="logo" onclick="toggleSidebar()"><img src="icon/bri1.jpg" class="logo" alt="Foto 1"
+                        width="100">
+                </button>
+                <div class="logo-text">BRImo</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">Menu Utama</div>
+                <a class="menu-item active" href="#" onclick="showSection('dashboard')">
+                    <div class="menu-icon">🏠</div>
+                    <div class="menu-text">Beranda</div>
+                </a>
+                <a class="menu-item" href="menu/transfer.html" onclick="showSection('transfer')">
+                    <div class="menu-icon">💸</div>
+                    <div class="menu-text">Transfer</div>
+                </a>
+                <a class="menu-item" href="menu/pembayaran.html" onclick="showSection('payment')">
+                    <div class="menu-icon">💳</div>
+                    <div class="menu-text">Pembayaran</div>
+                </a>
+                <a class="menu-item" href="menu/pulsa.html" onclick="showSection('topup')">
+                    <div class="menu-icon">📱</div>
+                    <div class="menu-text">Isi Ulang</div>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">Layanan</div>
+                <a class="menu-item" href="menu/Qris.html" onclick="showSection('qris')">
+                    <div class="menu-icon">📷</div>
+                    <div class="menu-text">QRIS</div>
+                </a>
+                <a class="menu-item" href="menu/mutasi.html" onclick="showSection('mutation')">
+                    <div class="menu-icon">📊</div>
+                    <div class="menu-text">Mutasi Rekening</div>
+                </a>
+                <!-- <a class="menu-item" href="#" onclick="showSection('eform')">
+                    <div class="menu-icon">📝</div>
+                    <div class="menu-text">E-Form</div>
+                </a> -->
+                <a class="menu-item" href="menu/info.html" onclick="showSection('info')">
+                    <div class="menu-icon">ℹ️</div>
+                    <div class="menu-text">Info BRI</div>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">Akun</div>
+                <a class="menu-item" href="menu/pengaturan.html" onclick="showSection('settings')">
+                    <div class="menu-icon">⚙️</div>
+                    <div class="menu-text">Pengaturan</div>
+                </a>
+                <a class="menu-item" href="menu/bantuan.html" onclick="showSection('help')">
+                    <div class="menu-icon">❓</div>
+                    <div class="menu-text">Bantuan</div>
+                </a>
+                <a class="menu-item" id="logout-btn" onclick="logout()">
+                    <div class="menu-icon">🚪</div>
+                    <div class="menu-text">Keluar</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="welcome-text">
+                    <h2>Selamat Datang di BRImo</h2>
+                    <p>Jum'at, 7 November 2025</p>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <button class="profile-btn">👤</button>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-label">Saldo Rekening</div>
+                    <div class="balance-amount">Rp 15.750.000</div>
+                    <div class="account-number">● ● ● ● 5678</div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn">
+                        <a href="menu/transfer.html">
+                            <div class="action-icon">💸</div>
+                            <div class="action-text">Transfer</div>
+                        </a>
+                    </button>
+                    <!-- <button class="action-btn">
+                        <a href="menu/pulsa.html">
+                            <div class="action-icon">📱</div>
+                            <div class="action-text">Pulsa/Data</div>
+                        </a> -->
+                    </button>
+                    <!-- <button class="action-btn">
+                        <div class="action-icon">⚡</div>
+                        <div class="action-text">Listrik</div>
+                    </button> -->
+                    <button class="action-btn">
+                        <a href="menu/kredit.html">
+                            <div class="action-icon">💳</div>
+                            <div class="action-text">Kartu Kredit</div>
+                        </a>
+                    </button>
+                    <!-- <button class="action-btn">
+                        <a href="menu/Qris.html">
+                            <div class="action-icon">📷</div>
+                            <div class="action-text">QRIS</div>
+                        </a>
+                    </button> -->
+                    <!-- <button class="action-btn">
+                        <div class="action-icon">🎮</div>
+                        <div class="action-text">Game</div>
+                    </button> -->
+                    <button class="action-btn">
+                        <a href="menu/briva.html">
+                            <div class="action-icon">🏦</div>
+                            <div class="action-text">Briva</div>
+                        </a>
+                    </button>
+                    <button class="action-btn">
+                        <a href="menu/EWallet.html">
+                            <div class="action-icon">💳</div>
+                            <div class="action-text">Top Up</div>
+                        </a>
+                    </button>
+                    <button class="action-btn">
+                        <a href="menu/pembayaran.html">
+                            <div class="action-icon">➕</div>
+                            <div class="action-text">Lainnya</div>
+                        </a>
+                    </button>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="transactions-section">
+                    <h3 class="section-title">Transaksi Terakhir</h3>
+
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">🛒</div>
+                            <div class="transaction-details">
+                                <h4>Tokopedia</h4>
+                                <p>6 Nov 2025, 14:30</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-out">-Rp 250.000</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">💸</div>
+                            <div class="transaction-details">
+                                <h4>Transfer dari Ahmad</h4>
+                                <p>5 Nov 2025, 09:15</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-in">+Rp 500.000</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">⚡</div>
+                            <div class="transaction-details">
+                                <h4>PLN Pascabayar</h4>
+                                <p>4 Nov 2025, 18:20</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-out">-Rp 350.000</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">📱</div>
+                            <div class="transaction-details">
+                                <h4>Pulsa Telkomsel</h4>
+                                <p>3 Nov 2025, 12:45</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-out">-Rp 50.000</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon">💰</div>
+                            <div class="transaction-details">
+                                <h4>Gaji Bulan November</h4>
+                                <p>1 Nov 2025, 08:00</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount amount-in">+Rp 8.000.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Pulsa - BRImo</title>
+    <link rel="icon" href="icon/bri.jpg" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #0077CC;
+            --primary-light: #E6F0FA;
+            --gray-100: #F5F5F5;
+            --gray-200: #EEEEEE;
+            --gray-300: #CCCCCC;
+            --gray-600: #666666;
+            --gray-800: #333333;
+            --text: #1A1A1A;
+            --border: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: linear-gradient(135deg, #0066cc 0%, #003d7a 100%); */
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            min-height: 600px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .tab-container {
+            display: flex;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #0066cc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .phone-input-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .phone-input {
+            width: 100%;
+            padding: 15px;
+            padding-right: 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .phone-input:focus {
+            border-color: #0066cc;
+        }
+
+        .contacts-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0066cc;
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .contacts-btn:hover {
+            background: #0052a3;
+        }
+
+        .operator-info {
+            padding: 12px;
+            background: #f0f7ff;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .operator-info.show {
+            display: flex;
+        }
+
+        .operator-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .operator-logo.telkomsel {
+            background: #e01e1e;
+        }
+
+        .operator-logo.indosat {
+            background: #ffd500;
+            color: #333;
+        }
+
+        .operator-logo.xl {
+            background: #0033a0;
+        }
+
+        .operator-logo.tri {
+            background: #eb1d24;
+        }
+
+        .operator-logo.smartfren {
+            background: #e91c8b;
+        }
+
+        .operator-logo.axis {
+            background: #7d10b5;
+        }
+
+        .operator-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .nominal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .nominal-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .kuota-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .kuota-card:hover {
+            border-color: #0066cc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+        }
+
+        .kuota-card.selected {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+
+        .kuota-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #0066cc;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .kuota-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .kuota-info {
+            flex: 1;
+        }
+
+        .kuota-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 3px;
+        }
+
+        .kuota-duration {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .kuota-description {
+            font-size: 11px;
+            color: #999;
+            line-height: 1.4;
+        }
+
+        .kuota-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            text-align: right;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .category-tabs::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .category-tabs::-webkit-scrollbar-thumb {
+            background: #0066cc;
+            border-radius: 10px;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            border-color: #0066cc;
+            background: #0066cc;
+            color: white;
+        }
+
+        .kuota-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .kuota-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .kuota-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .kuota-list::-webkit-scrollbar-thumb {
+            background: #0066cc;
+            border-radius: 10px;
+        }
+
+        .nominal-card:hover {
+            border-color: #0066cc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+        }
+
+        .nominal-card.selected {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+
+        .nominal-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #0066cc;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .nominal-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 5px;
+        }
+
+        .nominal-price {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .promo-badge {
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            background: #ff5722;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.4);
+        }
+
+        .buy-btn:active {
+            transform: translateY(0);
+        }
+
+        .buy-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background: #0066cc;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../bank.html" class="back-btn">←</a>
+            <h1>Beli Pulsa</h1>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <label class="input-label">Nomor Telepon</label>
+                <div class="phone-input-wrapper">
+                    <input type="tel" class="phone-input" id="phoneInput" placeholder="Masukkan nomor telepon"
+                        maxlength="13">
+                    <button class="contacts-btn" title="Pilih dari kontak">👤</button>
+                </div>
+                <div class="operator-info" id="operatorInfo">
+                    <div class="operator-logo" id="operatorLogo"></div>
+                    <div class="operator-name" id="operatorName"></div>
+                </div>
+            </div>
+
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('pulsa')">💸 Pulsa</button>
+                <button class="tab-btn" onclick="switchTab('kuota')">📶 Kuota Internet</button>
+            </div>
+
+            <!-- Tab Pulsa -->
+            <div class="tab-content active" id="pulsaTab">
+                <div class="section-title">Pilih Nominal</div>
+                <div class="nominal-grid" id="nominalGrid">
+                    <div class="nominal-card" data-nominal="5000" data-price="6500" data-type="pulsa">
+                        <div class="nominal-value">5.000</div>
+                        <div class="nominal-price">Rp 6.500</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="10000" data-price="11500" data-type="pulsa">
+                        <div class="nominal-value">10.000</div>
+                        <div class="nominal-price">Rp 11.500</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="15000" data-price="16000" data-type="pulsa">
+                        <span class="promo-badge">PROMO</span>
+                        <div class="nominal-value">15.000</div>
+                        <div class="nominal-price">Rp 16.000</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="20000" data-price="21000" data-type="pulsa">
+                        <div class="nominal-value">20.000</div>
+                        <div class="nominal-price">Rp 21.000</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="25000" data-price="26000" data-type="pulsa">
+                        <div class="nominal-value">25.000</div>
+                        <div class="nominal-price">Rp 26.000</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="30000" data-price="31000" data-type="pulsa">
+                        <div class="nominal-value">30.000</div>
+                        <div class="nominal-price">Rp 31.000</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="50000" data-price="51000" data-type="pulsa">
+                        <div class="nominal-value">50.000</div>
+                        <div class="nominal-price">Rp 51.000</div>
+                    </div>
+                    <div class="nominal-card" data-nominal="100000" data-price="101000" data-type="pulsa">
+                        <div class="nominal-value">100.000</div>
+                        <div class="nominal-price">Rp 101.000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Kuota -->
+            <div class="tab-content" id="kuotaTab">
+                <div class="section-title">Kategori Paket</div>
+                <div class="category-tabs">
+                    <button class="category-btn active" onclick="filterKuota('all')">Semua</button>
+                    <button class="category-btn" onclick="filterKuota('reguler')">Reguler</button>
+                    <button class="category-btn" onclick="filterKuota('unlimited')">Unlimited</button>
+                    <button class="category-btn" onclick="filterKuota('sosmed')">Sosmed</button>
+                    <button class="category-btn" onclick="filterKuota('streaming')">Streaming</button>
+                </div>
+
+                <div class="kuota-list" id="kuotaList">
+                    <!-- Paket Reguler -->
+                    <div class="kuota-card" data-category="reguler" data-kuota="1GB" data-price="15000"
+                        data-duration="7 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">1 GB</div>
+                                <div class="kuota-duration">Masa aktif: 7 Hari</div>
+                                <div class="kuota-description">Kuota reguler 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 15.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="reguler" data-kuota="2GB" data-price="25000"
+                        data-duration="14 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">2 GB</div>
+                                <div class="kuota-duration">Masa aktif: 14 Hari</div>
+                                <div class="kuota-description">Kuota reguler 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 25.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="reguler" data-kuota="5GB" data-price="45000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <span class="promo-badge">POPULER</span>
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">5 GB</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">Kuota reguler 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 45.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="reguler" data-kuota="10GB" data-price="75000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">10 GB</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">Kuota reguler 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 75.000</div>
+                        </div>
+                    </div>
+
+                    <!-- Paket Unlimited -->
+                    <div class="kuota-card" data-category="unlimited" data-kuota="Unlimited 1Mbps" data-price="50000"
+                        data-duration="7 Hari" data-type="kuota">
+                        <span class="promo-badge">PROMO</span>
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">Unlimited</div>
+                                <div class="kuota-duration">Masa aktif: 7 Hari</div>
+                                <div class="kuota-description">Kecepatan max 1 Mbps, 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 50.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="unlimited" data-kuota="Unlimited 2Mbps" data-price="80000"
+                        data-duration="15 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">Unlimited</div>
+                                <div class="kuota-duration">Masa aktif: 15 Hari</div>
+                                <div class="kuota-description">Kecepatan max 2 Mbps, 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 80.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="unlimited" data-kuota="Unlimited 3Mbps" data-price="120000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">Unlimited</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">Kecepatan max 3 Mbps, 24 jam</div>
+                            </div>
+                            <div class="kuota-price">Rp 120.000</div>
+                        </div>
+                    </div>
+
+                    <!-- Paket Sosmed -->
+                    <div class="kuota-card" data-category="sosmed" data-kuota="Sosmed 2GB" data-price="20000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">2 GB Sosmed</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">Instagram, Facebook, Twitter, TikTok</div>
+                            </div>
+                            <div class="kuota-price">Rp 20.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="sosmed" data-kuota="Sosmed 5GB" data-price="35000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">5 GB Sosmed</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">Instagram, Facebook, Twitter, TikTok</div>
+                            </div>
+                            <div class="kuota-price">Rp 35.000</div>
+                        </div>
+                    </div>
+
+                    <!-- Paket Streaming -->
+                    <div class="kuota-card" data-category="streaming" data-kuota="Streaming 3GB" data-price="30000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">3 GB Streaming</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">YouTube, Netflix, Disney+</div>
+                            </div>
+                            <div class="kuota-price">Rp 30.000</div>
+                        </div>
+                    </div>
+
+                    <div class="kuota-card" data-category="streaming" data-kuota="Streaming 10GB" data-price="85000"
+                        data-duration="30 Hari" data-type="kuota">
+                        <div class="kuota-header">
+                            <div class="kuota-info">
+                                <div class="kuota-value">10 GB Streaming</div>
+                                <div class="kuota-duration">Masa aktif: 30 Hari</div>
+                                <div class="kuota-description">YouTube, Netflix, Disney+, Prime Video</div>
+                            </div>
+                            <div class="kuota-price">Rp 85.000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-box" id="summaryBox" style="display: none;">
+                <div class="summary-row">
+                    <span class="summary-label">Nomor Tujuan</span>
+                    <span class="summary-value" id="summaryPhone">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Nominal Pulsa</span>
+                    <span class="summary-value" id="summaryNominal">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Biaya Admin</span>
+                    <span class="summary-value">Rp 1.000</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total Bayar</span>
+                    <span class="summary-value" id="summaryTotal">-</span>
+                </div>
+            </div>
+
+            <button class="buy-btn" id="buyBtn" disabled>Beli Pulsa</button>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <div class="modal-title">Pembelian Berhasil!</div>
+            <div class="modal-text">
+                Pulsa/Kuota sebesar <strong id="modalNominal"></strong> telah berhasil dikirim ke nomor <strong
+                    id="modalPhone"></strong>
+            </div>
+            <button class="modal-btn" onclick="closeModal()">Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        const phoneInput = document.getElementById('phoneInput');
+        const operatorInfo = document.getElementById('operatorInfo');
+        const operatorLogo = document.getElementById('operatorLogo');
+        const operatorName = document.getElementById('operatorName');
+        const nominalCards = document.querySelectorAll('.nominal-card');
+        const kuotaCards = document.querySelectorAll('.kuota-card');
+        const summaryBox = document.getElementById('summaryBox');
+        const buyBtn = document.getElementById('buyBtn');
+        const successModal = document.getElementById('successModal');
+
+        let selectedNominal = null;
+        let selectedPrice = null;
+        let selectedKuota = null;
+        let selectedDuration = null;
+        let currentOperator = null;
+        let currentTab = 'pulsa';
+        let selectedType = 'pulsa';
+
+        // Tab switching
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tab === 'pulsa') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('pulsaTab').classList.add('active');
+                buyBtn.textContent = 'Beli Pulsa';
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('kuotaTab').classList.add('active');
+                buyBtn.textContent = 'Beli Kuota';
+            }
+
+            // Reset selection
+            nominalCards.forEach(c => c.classList.remove('selected'));
+            kuotaCards.forEach(c => c.classList.remove('selected'));
+            selectedNominal = null;
+            selectedPrice = null;
+            selectedKuota = null;
+            selectedDuration = null;
+            updateBuyButton();
+        }
+
+        // Category filter
+        function filterKuota(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            kuotaCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Operator detection
+        const operators = {
+            '0811': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0812': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0813': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0821': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0822': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0823': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0852': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0853': { name: 'Telkomsel', class: 'telkomsel', logo: 'T' },
+            '0814': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0815': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0816': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0855': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0856': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0857': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0858': { name: 'Indosat', class: 'indosat', logo: 'IM3' },
+            '0817': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0818': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0819': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0859': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0877': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0878': { name: 'XL', class: 'xl', logo: 'XL' },
+            '0896': { name: 'Tri', class: 'tri', logo: '3' },
+            '0897': { name: 'Tri', class: 'tri', logo: '3' },
+            '0898': { name: 'Tri', class: 'tri', logo: '3' },
+            '0899': { name: 'Tri', class: 'tri', logo: '3' },
+            '0881': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0882': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0883': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0884': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0885': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0886': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0887': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0888': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0889': { name: 'Smartfren', class: 'smartfren', logo: 'SF' },
+            '0831': { name: 'AXIS', class: 'axis', logo: 'AX' },
+            '0832': { name: 'AXIS', class: 'axis', logo: 'AX' },
+            '0833': { name: 'AXIS', class: 'axis', logo: 'AX' },
+            '0838': { name: 'AXIS', class: 'axis', logo: 'AX' },
+        };
+
+        phoneInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+
+            if (value.length > 0 && value[0] !== '0') {
+                value = '0' + value;
+            }
+
+            e.target.value = value;
+
+            if (value.length >= 4) {
+                const prefix = value.substring(0, 4);
+                const operator = operators[prefix];
+
+                if (operator) {
+                    currentOperator = operator;
+                    operatorLogo.textContent = operator.logo;
+                    operatorLogo.className = 'operator-logo ' + operator.class;
+                    operatorName.textContent = operator.name;
+                    operatorInfo.classList.add('show');
+                } else {
+                    operatorInfo.classList.remove('show');
+                    currentOperator = null;
+                }
+            } else {
+                operatorInfo.classList.remove('show');
+                currentOperator = null;
+            }
+
+            updateBuyButton();
+        });
+
+        // Pulsa card selection
+        nominalCards.forEach(card => {
+            card.addEventListener('click', function () {
+                nominalCards.forEach(c => c.classList.remove('selected'));
+                kuotaCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+
+                selectedNominal = this.dataset.nominal;
+                selectedPrice = this.dataset.price;
+                selectedKuota = null;
+                selectedDuration = null;
+                selectedType = 'pulsa';
+
+                updateSummary();
+                updateBuyButton();
+            });
+        });
+
+        // Kuota card selection
+        kuotaCards.forEach(card => {
+            card.addEventListener('click', function () {
+                kuotaCards.forEach(c => c.classList.remove('selected'));
+                nominalCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+
+                selectedKuota = this.dataset.kuota;
+                selectedPrice = this.dataset.price;
+                selectedDuration = this.dataset.duration;
+                selectedNominal = null;
+                selectedType = 'kuota';
+
+                updateSummary();
+                updateBuyButton();
+            });
+        });
+
+        function updateSummary() {
+            if (phoneInput.value && (selectedNominal || selectedKuota)) {
+                summaryBox.style.display = 'block';
+                document.getElementById('summaryPhone').textContent = phoneInput.value;
+
+                if (selectedType === 'pulsa') {
+                    document.getElementById('summaryNominal').textContent = 'Rp ' + parseInt(selectedNominal).toLocaleString('id-ID');
+                } else {
+                    document.getElementById('summaryNominal').textContent = selectedKuota + ' (' + selectedDuration + ')';
+                }
+
+                const total = parseInt(selectedPrice) + 1000;
+                document.getElementById('summaryTotal').textContent = 'Rp ' + total.toLocaleString('id-ID');
+            } else {
+                summaryBox.style.display = 'none';
+            }
+        }
+
+        function updateBuyButton() {
+            const phoneValid = phoneInput.value.length >= 10;
+            const itemSelected = selectedNominal !== null || selectedKuota !== null;
+
+            buyBtn.disabled = !(phoneValid && itemSelected);
+
+            updateSummary();
+        }
+
+        buyBtn.addEventListener('click', function () {
+            if (selectedType === 'pulsa') {
+                document.getElementById('modalNominal').textContent = 'Rp ' + parseInt(selectedNominal).toLocaleString('id-ID');
+            } else {
+                document.getElementById('modalNominal').textContent = selectedKuota;
+            }
+            document.getElementById('modalPhone').textContent = phoneInput.value;
+            successModal.classList.add('show');
+        });
+
+        function closeModal() {
+            successModal.classList.remove('show');
+            phoneInput.value = '';
+            operatorInfo.classList.remove('show');
+            nominalCards.forEach(c => c.classList.remove('selected'));
+            kuotaCards.forEach(c => c.classList.remove('selected'));
+            selectedNominal = null;
+            selectedPrice = null;
+            selectedKuota = null;
+            selectedDuration = null;
+            summaryBox.style.display = 'none';
+            buyBtn.disabled = true;
+        }
+
+        // Make functions global
+        window.switchTab = switchTab;
+        window.filterKuota = filterKuota;
+        window.closeModal = closeModal;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - BRImo</title>
+    <link rel="icon" href="../icon/bri.jpg" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #0077CC;
+            --primary-light: #E6F0FA;
+            --gray-100: #F5F5F5;
+            --gray-200: #EEEEEE;
+            --gray-300: #CCCCCC;
+            --gray-600: #666666;
+            --gray-800: #333333;
+            --text: #1A1A1A;
+            --border: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #0066cc;
+        }
+
+        .menu-section {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.2);
+            border-color: #0066cc;
+        }
+
+        .menu-item:active {
+            transform: translateY(-2px);
+        }
+
+        .menu-icon {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .menu-item.pln .menu-icon {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+        }
+
+        .menu-item.pdam .menu-icon {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+        }
+
+        .menu-item.bpjs .menu-icon {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        }
+
+        .menu-item.telkom .menu-icon {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .menu-item.tv .menu-icon {
+            background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+        }
+
+        .menu-item.internet .menu-icon {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .menu-item.pendidikan .menu-icon {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        }
+
+        .menu-item.cicilan .menu-icon {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+        }
+
+        .menu-item.lainnya .menu-icon {
+            background: linear-gradient(135deg, #607d8b 0%, #455a64 100%);
+        }
+
+        .menu-label {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ff5722;
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transition: bottom 0.3s;
+            z-index: 1000;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .notification.show {
+            bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../bank.html" class="back-btn">←</a>
+            <h1>Pembayaran</h1>
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Cari pembayaran..." id="searchInput">
+        </div>
+
+        <div class="menu-section">
+            <div class="section-title">Tagihan Rutin</div>
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-item pln" data-name="pln listrik">
+                    <div class="menu-icon">⚡</div>
+                    <div class="menu-label">PLN</div>
+                </div>
+
+                <div class="menu-item pdam" data-name="pdam air">
+                    <div class="menu-icon">💧</div>
+                    <div class="menu-label">PDAM</div>
+                </div>
+
+                <div class="menu-item bpjs" data-name="bpjs kesehatan">
+                    <div class="menu-icon">🏥</div>
+                    <div class="menu-label">BPJS</div>
+                </div>
+
+                <div class="menu-item" data-name="pulsa telepon">
+                    <div class="menu-icon">📱</div>
+                    <div class="menu-label">Pulsa</div>
+                </div>
+
+                <div class="menu-item telkom" data-name="telkom telepon">
+                    <div class="menu-icon">☎️</div>
+                    <div class="menu-label">Telkom</div>
+                </div>
+
+                <div class="menu-item tv" data-name="tv kabel">
+                    <div class="menu-icon">📺</div>
+                    <div class="menu-label">TV Kabel</div>
+                </div>
+
+                <div class="menu-item internet" data-name="internet wifi">
+                    <div class="menu-icon">📡</div>
+                    <div class="menu-label">Internet</div>
+                </div>
+
+                <div class="menu-item" data-name="gas lpg">
+                    <div class="menu-icon">🔥</div>
+                    <div class="menu-label">Gas</div>
+                </div>
+
+                <div class="menu-item" data-name="pajak pbb">
+                    <div class="menu-icon">🏘️</div>
+                    <div class="menu-label">PBB</div>
+                </div>
+            </div>
+
+            <div class="section-title">Layanan Lainnya</div>
+            <div class="menu-grid">
+                <div class="menu-item pendidikan" data-name="pendidikan sekolah uang kuliah">
+                    <div class="menu-icon">🎓</div>
+                    <div class="menu-label">Pendidikan</div>
+                    <span class="badge">NEW</span>
+                </div>
+
+                <div class="menu-item cicilan" data-name="cicilan kredit pinjaman">
+                    <div class="menu-icon">💳</div>
+                    <div class="menu-label">Cicilan</div>
+                </div>
+
+                <div class="menu-item" data-name="asuransi">
+                    <div class="menu-icon">🛡️</div>
+                    <div class="menu-label">Asuransi</div>
+                </div>
+
+                <div class="menu-item" data-name="donasi zakat infaq">
+                    <div class="menu-icon">🤲</div>
+                    <div class="menu-label">Donasi</div>
+                </div>
+
+                <div class="menu-item" data-name="e-commerce marketplace belanja">
+                    <div class="menu-icon">🛒</div>
+                    <div class="menu-label">E-Commerce</div>
+                </div>
+
+                <div class="menu-item lainnya" data-name="lainnya">
+                    <div class="menu-icon">⋯</div>
+                    <div class="menu-label">Lainnya</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        const menuItems = document.querySelectorAll('.menu-item');
+        const searchInput = document.getElementById('searchInput');
+        const notification = document.getElementById('notification');
+        const menuGrid = document.getElementById('menuGrid');
+
+        // Click handler untuk menu items
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const label = this.querySelector('.menu-label').textContent;
+                showNotification(`Membuka pembayaran ${label}...`);
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', function (e) {
+            const searchTerm = e.target.value.toLowerCase();
+
+            menuItems.forEach(item => {
+                const searchData = item.getAttribute('data-name');
+                const label = item.querySelector('.menu-label').textContent.toLowerCase();
+
+                if (searchData.includes(searchTerm) || label.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Notification function
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Animasi masuk untuk menu items
+        window.addEventListener('load', () => {
+            menuItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    item.style.transition = 'all 0.3s';
+
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 50);
+            });
+        });
+    </script>
+</body>
+
+</html>

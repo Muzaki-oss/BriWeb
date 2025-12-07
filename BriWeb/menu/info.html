@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRImo - Info BRI</title>
+    <link rel="stylesheet" href="info.css">
+    <link rel="icon" href="../icon/bri.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="../bank.html" class="back-btn">←</a>
+            <h1>Info BRI</h1>
+            <div class="logo-bri">
+                <img src="../icon/bri1.jpg" alt="BRI">
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Saldo & Rekening -->
+            <section class="info-card">
+                <div class="info-header">
+                    <h2>Saldo & Rekening</h2>
+                    💳
+                </div>
+                <div class="info-body">
+                    <div class="account-item">
+                        <span>BRItama - 1234-5678-90</span>
+                        <strong>Rp 12.450.000</strong>
+                    </div>
+                    <div class="account-item">
+                        <span>BRItama - 0987-6543-21</span>
+                        <strong>Rp 5.320.000</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Promo Terbaru -->
+            <section class="info-card promo">
+                <div class="info-header">
+                    <h2>Promo & Penawaran</h2>
+                    🎁
+                </div>
+                <div class="promo-list">
+                    <div class="promo-item">
+                        <img src="../icon/bri.jpg" alt="Promo">
+                        <div>
+                            <strong>Cashback 50% di Starbucks</strong>
+                            <p>Berlaku hingga 30 Nov 2025</p>
+                        </div>
+                    </div>
+                    <div class="promo-item">
+                        <img src="../icon/bri.jpg" alt="Promo">
+                        <div>
+                            <strong>Top Up GoPay Gratis Biaya</strong>
+                            <p>Hanya di BRImo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lokasi Terdekat -->
+            <section class="info-card location">
+                <div class="info-header">
+                    <h2>Lokasi ATM & Cabang</h2>
+                    📍
+                </div>
+                <div class="location-list">
+                    <div class="location-item" onclick="openMap('ATM BRI Welahan')">
+                        <strong>ATM BRI Welahan</strong>
+                        <p>Jl. Raya Welahan No.12</p>
+                        <small>0.8 km • Buka 24 Jam</small>
+                    </div>
+                    <div class="location-item" onclick="openMap('Kantor Cabang BRI Jepara')">
+                        <strong>Kantor Cabang BRI Jepara</strong>
+                        <p>Jl. Pemuda No.45</p>
+                        <small>12 km • 08:00 - 16:00</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontak Bantuan -->
+            <section class="info-card support">
+                <div class="info-header">
+                    <h2>Kontak Bantuan</h2>
+                    <i class="icon">📞</i>
+                </div>
+                <div class="support-list">
+                    <a href="tel:14017" class="support-item">
+                        <strong>Call Center</strong>
+                        <p>14017 atau 021-1500017</p>
+                    </a>
+                    <a href="mailto:bri@bri.co.id" class="support-item">
+                        <strong>Email</strong>
+                        <p>bri@bri.co.id</p>
+                    </a>
+                    <a href="https://bri.co.id" class="support-item" target="_blank">
+                        <strong>Website Resmi</strong>
+                        <p>www.bri.co.id</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Aplikasi -->
+            <section class="info-card app-info">
+                <div class="info-header">
+                    <h2>Tentang BRImo</h2>
+                    ℹ️
+                </div>
+                <div class="app-details">
+                    <p><strong>Versi:</strong> 3.2.1</p>
+                    <p><strong>Update Terakhir:</strong> 5 November 2025</p>
+                    <p><strong>Developer:</strong> PT Bank Rakyat Indonesia</p>
+                    <button class="btn-update">Periksa Pembaruan</button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Bank Rakyat Indonesia. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <script src="info.js"></script>
+</body>
+
+</html>

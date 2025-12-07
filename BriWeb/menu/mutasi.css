@@ -1,0 +1,232 @@
+ :root {
+     --primary: #0077CC;
+     --primary-light: #E6F0FA;
+     --gray-100: #F5F5F5;
+     --gray-200: #EEEEEE;
+     --gray-300: #CCCCCC;
+     --gray-600: #666666;
+     --gray-800: #333333;
+     --text: #1A1A1A;
+     --border: #E0E0E0;
+ }
+
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Inter', sans-serif;
+     background: #f5f7fa;
+     color: #1a1a1a;
+ }
+
+ .container {
+     max-width: 1200px;
+     margin: 0 auto;
+     background: white;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+ }
+
+ a {
+     text-decoration: none;
+     color: inherit;
+ }
+
+ /* Header */
+ .header {
+     background: linear-gradient(135deg, #0066cc, #004b99);
+     color: white;
+     padding: 1rem;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     position: sticky;
+     top: 0;
+     z-index: 10;
+ }
+
+ .back-btn,
+ .download-btn {
+     background: none;
+     border: none;
+     color: white;
+     font-size: 20px;
+     cursor: pointer;
+     width: 36px;
+     height: 36px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 50%;
+     transition: background 0.2s;
+ }
+
+ .back-btn:hover,
+ .download-btn:hover {
+     background: rgba(255, 255, 255, 0.2);
+ }
+
+ h1 {
+     font-size: 18px;
+     font-weight: 600;
+ }
+
+ /* Filter Section */
+ .filter-section {
+     padding: 1rem;
+     background: white;
+     border-bottom: 1px solid #eee;
+ }
+
+ .filter-row {
+     display: flex;
+     gap: 0.75rem;
+     margin-bottom: 0.75rem;
+ }
+
+ .filter-row:last-child {
+     margin-bottom: 0;
+ }
+
+ .date-input {
+     flex: 1;
+ }
+
+ .date-input label {
+     display: block;
+     font-size: 12px;
+     color: #666;
+     margin-bottom: 4px;
+ }
+
+ .date-input input,
+ select,
+ #search-transaction {
+     width: 100%;
+     padding: 0.6rem;
+     border: 1px solid #ddd;
+     border-radius: 8px;
+     font-size: 14px;
+ }
+
+ #search-transaction {
+     background: #f9f9f9 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23999" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>') no-repeat 12px center;
+     padding-left: 2.2rem;
+ }
+
+ /* Saldo Card */
+ .balance-card {
+     margin: 1rem;
+     background: linear-gradient(135deg, #0066cc, #004b99);
+     color: white;
+     padding: 1rem;
+     border-radius: 12px;
+     box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+ }
+
+ .balance-card p {
+     font-size: 13px;
+     opacity: 0.9;
+ }
+
+ .balance-card h2 {
+     font-size: 20px;
+     font-weight: 700;
+     margin-top: 4px;
+ }
+
+ /* Transaction List */
+ .transaction-list {
+     flex: 1;
+     overflow-y: auto;
+     padding: 0 1rem 1rem;
+ }
+
+ .transaction-item {
+     display: flex;
+     align-items: center;
+     padding: 1rem 0;
+     border-bottom: 1px solid #eee;
+     cursor: pointer;
+     transition: background 0.2s;
+ }
+
+ .transaction-item:hover {
+     background: #f8fbff;
+ }
+
+ .transaction-icon {
+     width: 44px;
+     height: 44px;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     margin-right: 12px;
+     font-size: 18px;
+     color: white;
+     flex-shrink: 0;
+ }
+
+ .debit .transaction-icon {
+     background: #ff3b30;
+ }
+
+ .credit .transaction-icon {
+     background: #34c759;
+ }
+
+ .transaction-details {
+     flex: 1;
+ }
+
+ .transaction-title {
+     font-weight: 600;
+     font-size: 15px;
+ }
+
+ .transaction-subtitle {
+     font-size: 12px;
+     color: #888;
+     margin-top: 2px;
+ }
+
+ .transaction-amount {
+     text-align: right;
+     font-weight: 600;
+ }
+
+ .debit .transaction-amount {
+     color: #ff3b30;
+ }
+
+ .credit .transaction-amount {
+     color: #34c759;
+ }
+
+ /* Footer */
+ .footer {
+     text-align: center;
+     padding: 1rem;
+     font-size: 11px;
+     color: #999;
+     background: #f9f9f9;
+     border-top: 1px solid #eee;
+ }
+
+ /* Empty State */
+ .empty-state {
+     text-align: center;
+     padding: 3rem 1rem;
+     color: #999;
+ }
+
+ .empty-state p {
+     margin-top: 0.5rem;
+     font-size: 14px;
+ }

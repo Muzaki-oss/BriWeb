@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRImo - Mutasi Transaksi</title>
+    <link rel="stylesheet" href="mutasi.css">
+    <link rel="icon" href="../icon/bri.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="../bank.html" class="back-btn">←</a>
+            <h1>Mutasi Transaksi</h1>
+            <button class="download-btn" title="Unduh PDF">↓</button>
+        </header>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-row">
+                <div class="date-input">
+                    <label>Dari</label>
+                    <input type="date" id="from-date" value="2025-11-01">
+                </div>
+                <div class="date-input">
+                    <label>Sampai</label>
+                    <input type="date" id="to-date" value="2025-11-11">
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <select id="transaction-type">
+                    <option value="all">Semua Transaksi</option>
+                    <option value="debit">Debit</option>
+                    <option value="credit">Kredit</option>
+                </select>
+                <input type="text" id="search-transaction" placeholder="Cari transaksi...">
+            </div>
+        </section>
+
+        <!-- Saldo -->
+        <div class="balance-card">
+            <p>Saldo Tersedia</p>
+            <h2>Rp 15.750.000</h2>
+        </div>
+
+        <!-- Daftar Mutasi -->
+        <main class="transaction-list" id="transaction-list">
+            <!-- Data akan diisi oleh JavaScript -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Bank Rakyat Indonesia</p>
+        </footer>
+    </div>
+
+    <script src="mutasi.js"></script>
+</body>
+
+</html>
